@@ -3,25 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maa Reva Amrit Jal</title>
+<title>माँ रेवा अमृत जल — RO पानी कैंपर होम डिलीवरी</title>
+
 <style>
-  body { font-family: Arial, sans-serif; background: #f0f7ff; margin:0; padding:0; }
-  .header { background:#0b63ce; color:white; padding:20px; text-align:center; }
-  .container { padding:20px; max-width:500px; margin:auto; }
-  .card { background:white; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
-  button { width:100%; padding:14px; font-size:16px; border:none; border-radius:8px; background:#25D366; color:white; margin-top:8px; }
-  .locbtn { background:#0b63ce; }
-  button:disabled { background:#cccccc; color:#888888; }
-  input, select { width:100%; padding:10px; margin:6px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; }
-  .qr { text-align:center; margin-top:10px; }
-  .footer { text-align:center; padding:20px; color:#555; font-size:14px; }
-  .status { font-size:13px; color:#0b63ce; margin-top:4px; }
+:root {
+
+  --primary-deep: #043970;
+  --primary-blue: #0b63ce;
+  --aqua-glow: #00c6ff;  --gold-accent: #f5b942;
+  --whatsapp: #25D366;
+  --whatsapp-dark: #1da851;
+  --card-bg: rgba(255, 255, 255, 0.94); }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; color: #102a43; min-height: 100vh; background: radial-gradient(circle at 15% 20%, rgba(0, 198, 255, 0.28), transparent 40%), radial-gradient(circle at 85% 30%, rgba(11, 99, 206, 0.22), transparent 45%), radial-gradient(circle at 50% 85%, rgba(0, 150, 255, 0.18), transparent 50%), linear-gradient(160deg, #e0f2fe 0%, #bae6fd 45%, #e8f5ff 100%); background-attachment: fixed; position: relative; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.08; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23043970'%3E%3Crect x='46' y='28' width='28' height='64' rx='8'/%3E%3Crect x='52' y='18' width='16' height='12' rx='3'/%3E%3Cpath d='M18 85c10-8 20 8 30 0' stroke='%23043970' stroke-width='3' fill='none'/%3E%3Cpath d='M60 10c-4 6-8 10-8 14a8 8 0 0 0 16 0c0-4-4-8-8-14z'/%3E%3C/g%3E%3C/svg%3E"); background-size: 140px 140px; z-index: 0; }
+  .header { position: relative; z-index: 1; background: linear-gradient(145deg, #032b56 0%, #0b63ce 55%, #0099d6 100%); color: white; padding: 18px 16px 28px; text-align: center; box-shadow: 0 12px 30px rgba(3, 43, 86, 0.35), inset 0 -4px 12px rgba(0, 198, 255, 0.25); border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; overflow: hidden; }
+  .header-top-bar { display: flex; justify-content: space-between; align-items: center; max-width: 500px; margin: 0 auto 10px; gap: 8px; flex-wrap: wrap; }
+  .brand-pill { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32); backdrop-filter: blur(6px); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
+  .header-phone { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, #ffd166 0%, #f59e0b 100%); color: #1f2937; text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+  .narmada-graphic { width: 118px; height: 118px; margin: 4px auto 8px; border-radius: 50%; padding: 4px; background: radial-gradient(circle, #ffd166 0%, #f59e0b 55%, rgba(255,255,255,0.2) 100%); box-shadow: 0 0 24px rgba(255, 209, 102, 0.5), 0 8px 20px rgba(0, 0, 0, 0.25); }
+  .narmada-graphic svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+  .header h1 { margin: 4px 0 4px; font-size: 28px; line-height: 1.2; font-weight: 800; color: #ffffff; text-shadow: 0 3px 8px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 209, 102, 0.45); }
+  .header p { margin: 0; font-size: 14px; color: #e0f2fe; font-weight: 500; }
+  .container { position: relative; z-index: 1; padding: 18px 16px 28px; max-width: 500px; margin: -14px auto 0; }
+  .card { background: var(--card-bg); backdrop-filter: blur(10px); border-radius: 18px; padding: 18px; margin-bottom: 18px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 14px 28px rgba(4, 57, 112, 0.14), 0 4px 10px rgba(4, 57, 112, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+  .card h3 { margin: 0 0 12px; color: var(--primary-deep); font-size: 18px; border-bottom: 2px solid #e0f2fe; padding-bottom: 8px; }
+  input, select { width: 100%; padding: 12px 14px; margin: 6px 0; border-radius: 10px; border: 1px solid #cbd5e1; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); font-size: 15px; box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.06); }
+  button { width: 100%; padding: 14px; font-size: 16px; font-weight: 700; border: none; border-radius: 12px; background: linear-gradient(145deg, #2be271 0%, var(--whatsapp) 50%, var(--whatsapp-dark) 100%); color: white; margin-top: 10px; cursor: pointer; box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35), inset 0 1px 0 rgba(255,255,255,0.4); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+  button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 3px 8px rgba(37, 211, 102, 0.3); }
+  .locbtn { background: linear-gradient(145deg, #1d82f5 0%, var(--primary-blue) 55%, var(--primary-deep) 100%); box-shadow: 0 6px 14px rgba(11, 99, 206, 0.35), inset 0 1px 0 rgba(255,255,255,0.35); }
+  button:disabled { background: linear-gradient(180deg, #d1d5db 0%, #cbd5e1 100%); color: #64748b; box-shadow: none; cursor: not-allowed; }
+  .qr { text-align: center; margin: 12px 0; }
+  .qr img { padding: 8px; background: white; border-radius: 14px; box-shadow: 0 8px 20px rgba(4, 57, 112, 0.16); }
+  .status { font-size: 13px; color: var(--primary-blue); margin-top: 6px; font-weight: 600; }
+  .footer { position: relative; z-index: 1; text-align: center; padding: 18px 16px 26px; color: #1e3a5f; font-size: 14px; font-weight: 600; }
 </style>
 </head>
 <body>
   <div class="header">
-    <h2>माँ रेवा अमृत जल</h2>
-    <p>RO पानी कैंपर होम डिलीवरी</p>
+    <div class="header-top-bar">
+      <span class="brand-pill">शुद्ध RO पानी • 24x7 भरोसा</span>
+      <a class="header-phone" href="tel:8770090834">📞 8770090834</a>
+    </div>
+    <div class="narmada-graphic" aria-label="माँ नर्मदा जी पावन प्रतीक">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffedd5"/>
+            <stop offset="50%" stop-color="#fdba74"/>
+            <stop offset="100%" stop-color="#f97316"/>
+          </linearGradient>
+          <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#082f49"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" fill="url(#sky)"/>
+        <circle cx="60" cy="46" r="22" fill="#fef08a" opacity="0.95"/>
+        <circle cx="60" cy="46" r="16" fill="#fde047"/>
+        <path d="M18 68 L18 52 L28 44 L38 52 L38 68 Z" fill="#9a3412"/>
+        <path d="M82 68 L82 54 L92 46 L102 54 L102 68 Z" fill="#9a3412"/>
+        <rect x="44" y="54" width="32" height="14" fill="#c2410c"/>
+        <path d="M52 54 L60 36 L68 54 Z" fill="#7c2d12"/>
+        <path d="M0 68 Q30 62 60 68 T120 68 L120 120 L0 120 Z" fill="url(#river)"/>
+        <path d="M6 80 Q32 74 60 80 T114 80" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M14 93 Q40 87 66 93 T108 93" stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M60 100 C50 94 46 86 52 84 C55 83 58 86 60 90 C62 86 65 83 68 84 C74 86 70 94 60 100 Z" fill="#f472b6"/>
+        <ellipse cx="60" cy="102" rx="14" ry="4" fill="#22c55e" opacity="0.85"/>
+      </svg>
+    </div>
+    <h1>माँ रेवा अमृत जल</h1>
+    <p>माँ नर्मदा जी की पावन कृपा • RO पानी कैंपर होम डिलीवरी</p>
   </div>
   <div class="container">
     <div class="card">
@@ -29,14 +81,14 @@
       <input type="text" id="name" placeholder="आपका नाम">
       <input type="tel" id="mobile" placeholder="मोबाइल नंबर">
       <input type="text" id="address" placeholder="पता / इलाका">
-      <input type="number" id="qty" placeholder="कैंपर की संख्या" value="1">
-      <button class="locbtn" onclick="shareLocation()">मेरी लोकेशन भेजें (GPS)</button>
+      <input type="number" id="qty" placeholder="कैंपर की संख्या" value="1" min="1">
+      <button class="locbtn" onclick="shareLocation()">📍 मेरी लोकेशन भेजें (GPS)</button>
       <div class="status" id="locStatus">पहले लोकेशन भेजें, तभी रिक्वेस्ट बटन चालू होगा।</div>
       <button id="orderBtn" onclick="sendOrder()" disabled>डिलीवरी रिक्वेस्ट भेजें (WhatsApp)</button>
     </div>
     <div class="card">
       <h3>पेमेंट करें</h3>
-      <p>UPI ID: ramnema0000-2@okhdfcbank</p>
+      <p><strong>UPI ID:</strong> ramnema0000-2@okhdfcbank</p>
       <div class="qr">
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=ramnema0000-2@okhdfcbank%26pn=MaaRevaAmritJal" alt="UPI QR Code">
       </div>
@@ -44,50 +96,47 @@
     </div>
     <div class="card">
       <h3>संपर्क करें</h3>
-      <p>फ़ोन: 8770090834</p>
+      <p><strong>फ़ोन:</strong> <a href="tel:8770090834" style="color:#0b63ce;font-weight:700;text-decoration:none;">8770090834</a></p>
     </div>
   </div>
   <div class="footer">माँ रेवा अमृत जल — शुद्ध पानी, भरोसेमंद सेवा</div>
-<script>
-const OWNER_PHONE = "918770090834";
-let locationLink = "";
-function shareLocation() {
-  const statusEl = document.getElementById('locStatus');
-  const orderBtn = document.getElementById('orderBtn');
-  if (!navigator.geolocation) {
-    statusEl.textContent = "इस फ़ोन में लोकेशन सपोर्ट नहीं है।";
-    return;
-  }
-  statusEl.textContent = "लोकेशन ढूंढी जा रही है...";
-  navigator.geolocation.getCurrentPosition(function(pos) {
-    const lat = pos.coords.latitude;
-    const lon = pos.coords.longitude;
-    locationLink = `https://maps.google.com/?q=${lat},${lon}`;
-    statusEl.textContent = "लोकेशन मिल गई। अब रिक्वेस्ट भेज सकते हैं।";
-    orderBtn.disabled = false;
-  }, function(err) {
-    statusEl.textContent = "लोकेशन नहीं मिल पाई, परमिशन दीजिए।";
-    orderBtn.disabled = true;
-    locationLink = "";
-  });
-}
-function sendOrder() {
-  if (!locationLink) { return; }
-  const name = document.getElementById('name').value || "ग्राहक";
-  const mobile = document.getElementById('mobile').value || "";
-  const address = document.getElementById('address').value || "";
-  const qty = document.getElementById('qty').value || "1";
-  const msg = `नई डिलीवरी रिक्वेस्ट:\nनाम: ${name}\nमोबाइल: ${mobile}\nपता: ${address}\nकैंपर: ${qty}\nलोकेशन: ${locationLink}`;
-  const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
-}
-function sendPaymentConfirm() {
-  const name = document.getElementById('name').value || "ग्राहक";
-  const mobile = document.getElementById('mobile').value || "";
-  const msg = `पेमेंट कन्फर्म:\nनाम: ${name}\nमोबाइल: ${mobile}\nUPI से भुगतान कर दिया है।`;
-  const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
-}
-</script>
+  <script>
+    const OWNER_PHONE = "918770090834";
+    let locationLink = "";
+    function shareLocation() {
+      const statusEl = document.getElementById('locStatus');
+      const orderBtn = document.getElementById('orderBtn');
+      if (!navigator.geolocation) { statusEl.textContent = "इस फ़ोन में लोकेशन सपोर्ट नहीं है।"; return; }
+      statusEl.textContent = "लोकेशन ढूंढी जा रही है...";
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        locationLink = `https://maps.google.com/?q=${lat},${lon}`;
+        statusEl.textContent = "लोकेशन मिल गई। अब रिक्वेस्ट भेज सकते हैं।";
+        orderBtn.disabled = false;
+      }, function(err) {
+        statusEl.textContent = "लोकेशन नहीं मिल पाई, परमिशन दीजिए।";
+        orderBtn.disabled = true;
+        locationLink = "";
+      });
+    }
+    function sendOrder() {
+      if (!locationLink) { return; }
+      const name = document.getElementById('name').value || "ग्राहक";
+      const mobile = document.getElementById('mobile').value || "";
+      const address = document.getElementById('address').value || "";
+      const qty = document.getElementById('qty').value || "1";
+      const msg = `नई डिलीवरी रिक्वेस्ट:\nनाम: ${name}\nमोबाइल: ${mobile}\nपता: ${address}\nकैंपर: ${qty}\nलोकेशन: ${locationLink}`;
+      const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+    function sendPaymentConfirm() {
+      const name = document.getElementById('name').value || "ग्राहक";
+      const mobile = document.getElementById('mobile').value || "";
+      const msg = `पेमेंट कन्फर्म:\nनाम: ${name}\nमोबाइल: ${mobile}\nUPI से भुगतान कर दिया है।`;
+      const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+  </script>
 </body>
 </html>
