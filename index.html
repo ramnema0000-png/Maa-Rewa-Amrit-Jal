@@ -10,9 +10,11 @@
   .container { padding:20px; max-width:500px; margin:auto; }
   .card { background:white; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
   button { width:100%; padding:14px; font-size:16px; border:none; border-radius:8px; background:#25D366; color:white; margin-top:8px; }
+  .locbtn { background:#0b63ce; }
   input, select { width:100%; padding:10px; margin:6px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; }
   .qr { text-align:center; margin-top:10px; }
   .footer { text-align:center; padding:20px; color:#555; font-size:14px; }
+  .status { font-size:13px; color:#0b63ce; margin-top:4px; }
 </style>
 </head>
 <body>
@@ -24,8 +26,11 @@
     <div class="card">
       <h3>आज की डिलीवरी बताएं</h3>
       <input type="text" id="name" placeholder="आपका नाम">
+      <input type="tel" id="mobile" placeholder="मोबाइल नंबर">
       <input type="text" id="address" placeholder="पता / इलाका">
       <input type="number" id="qty" placeholder="कैंपर की संख्या" value="1">
+      <button class="locbtn" onclick="shareLocation()">मेरी लोकेशन भेजें (GPS)</button>
+      <div class="status" id="locStatus"></div>
       <button onclick="sendOrder()">डिलीवरी रिक्वेस्ट भेजें (WhatsApp)</button>
     </div>
     <div class="card">
@@ -44,17 +49,39 @@
   <div class="footer">माँ रेवा अमृत जल — शुद्ध पानी, भरोसेमंद सेवा</div>
 <script>
 const OWNER_PHONE = "918770090834";
+let locationLink = "";
+function shareLocation() {
+  const statusEl = document.getElementById('locStatus');
+  if (!navigator.geolocation) {
+    statusEl.textContent = "इस फ़ोन में लोकेशन सपोर्ट नहीं है।";
+    return;
+  }
+  statusEl.textContent = "लोकेशन ढूंढी जा रही है...";
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+    locationLink = `https://maps.google.com/?q=${lat},${lon}`;
+    statusEl.textContent = "लोकेशन मिल गई, मैसेज में जुड़ जाएगी।";
+  }, function(err) {
+    statusEl.textContent = "लोकेशन नहीं मिल पाई, परमिशन दीजिए या पता लिख दीजिए।";
+  });
+}
 function sendOrder() {
   const name = document.getElementById('name').value || "ग्राहक";
+  const mobile = document.getElementById('mobile').value || "";
   const address = document.getElementById('address').value || "";
   const qty = document.getElementById('qty').value || "1";
-  const msg = `नई डिलीवरी रिक्वेस्ट:\nनाम: ${name}\nपता: ${address}\nकैंपर: ${qty}`;
+  let msg = `नई डिलीवरी रिक्वेस्ट:\nनाम: ${name}\nमोबाइल: ${mobile}\nपता: ${address}\nकैंपर: ${qty}`;
+  if (locationLink) {
+    msg += `\nलोकेशन: ${locationLink}`;
+  }
   const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank');
 }
 function sendPaymentConfirm() {
   const name = document.getElementById('name').value || "ग्राहक";
-  const msg = `पेमेंट कन्फर्म:\nनाम: ${name}\nUPI से भुगतान कर दिया है।`;
+  const mobile = document.getElementById('mobile').value || "";
+  const msg = `पेमेंट कन्फर्म:\nनाम: ${name}\nमोबाइल: ${mobile}\nUPI से भुगतान कर दिया है।`;
   const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank');
 }
