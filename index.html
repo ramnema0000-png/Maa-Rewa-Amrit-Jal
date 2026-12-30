@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maa Reva Amrit Jal</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f7ff; margin:0; padding:0; }
+  .header { background:#0b63ce; color:white; padding:20px; text-align:center; }
+  .container { padding:20px; max-width:500px; margin:auto; }
+  .card { background:white; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+  button { width:100%; padding:14px; font-size:16px; border:none; border-radius:8px; background:#25D366; color:white; margin-top:8px; }
+  input, select { width:100%; padding:10px; margin:6px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box; }
+  .qr { text-align:center; margin-top:10px; }
+  .footer { text-align:center; padding:20px; color:#555; font-size:14px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h2>माँ रेवा अमृत जल</h2>
+    <p>RO पानी कैंपर होम डिलीवरी</p>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h3>आज की डिलीवरी बताएं</h3>
+      <input type="text" id="name" placeholder="आपका नाम">
+      <input type="text" id="address" placeholder="पता / इलाका">
+      <input type="number" id="qty" placeholder="कैंपर की संख्या" value="1">
+      <button onclick="sendOrder()">डिलीवरी रिक्वेस्ट भेजें (WhatsApp)</button>
+    </div>
+    <div class="card">
+      <h3>पेमेंट करें</h3>
+      <p>UPI ID: ramnema0000-2@okhdfcbank</p>
+      <div class="qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=ramnema0000-2@okhdfcbank%26pn=MaaRevaAmritJal" alt="UPI QR Code">
+      </div>
+      <button onclick="sendPaymentConfirm()">पेमेंट कन्फर्म करें (WhatsApp)</button>
+    </div>
+    <div class="card">
+      <h3>संपर्क करें</h3>
+      <p>फ़ोन: 8770090834</p>
+    </div>
+  </div>
+  <div class="footer">माँ रेवा अमृत जल — शुद्ध पानी, भरोसेमंद सेवा</div>
+<script>
+const OWNER_PHONE = "918770090834";
+function sendOrder() {
+  const name = document.getElementById('name').value || "ग्राहक";
+  const address = document.getElementById('address').value || "";
+  const qty = document.getElementById('qty').value || "1";
+  const msg = `नई डिलीवरी रिक्वेस्ट:\nनाम: ${name}\nपता: ${address}\nकैंपर: ${qty}`;
+  const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+function sendPaymentConfirm() {
+  const name = document.getElementById('name').value || "ग्राहक";
+  const msg = `पेमेंट कन्फर्म:\nनाम: ${name}\nUPI से भुगतान कर दिया है।`;
+  const url = `https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+</script>
+</body>
+</html>
